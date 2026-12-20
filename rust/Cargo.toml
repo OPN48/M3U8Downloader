@@ -1,0 +1,27 @@
+[package]
+name = "m3u8downloader"
+version = "0.1.0"
+edition = "2021"
+license-file = "../LICENSE"
+description = "CLI HLS/M3U8 downloader (RFC 8216)"
+authors = ["cuba3"]
+readme = "README.md"
+
+[lib]
+name = "m3u8downloader"
+path = "src/lib.rs"
+
+[[bin]]
+name = "m3u8downloader"
+path = "src/main.rs"
+
+[dependencies]
+aes = "0.8"
+anyhow = "1"
+cbc = { version = "0.1", features = ["alloc"] }
+cipher = { version = "0.4", features = ["alloc"] }
+clap = { version = "4", features = ["derive"] }
+hex = "0.4"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls", "gzip"] }
+thiserror = "2"
+url = "2"
