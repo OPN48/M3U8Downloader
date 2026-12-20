@@ -26,7 +26,7 @@ M3U8Downloader 下载 HLS / M3U8 点播内容：解析播放列表、跟随主�
 | `c` | 独立 C 命令行工具 |
 | `testdata` | 各语言共用的播放列表测试夹具 |
 
-仓库根目录的 `art/` 存放演示截图。完整可打开的 Android 工程在 `android/kotlin` 与 `android/java`。
+完整可打开的 Android 工程在 `android/kotlin` 与 `android/java`。
 
 ## 使用
 
