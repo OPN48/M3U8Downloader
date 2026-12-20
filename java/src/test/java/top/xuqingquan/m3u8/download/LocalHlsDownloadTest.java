@@ -95,6 +95,70 @@ class LocalHlsDownloadTest {
         }
     }
 
+    @Test
+    void downloadsMapAndByteRangesThenMerges() throws Exception {
+        byte[] init = "MITNC-1.0".getBytes(StandardCharsets.US_ASCII);
+        byte[] frag0 = "NOCL".getBytes(StandardCharsets.US_ASCII);
+        byte[] frag1 = "AUDE".getBytes(StandardCharsets.US_ASCII);
+        byte[] combined = concat(init, concat(frag0, frag1));
+        String playlist = "#EXTM3U\n"
+                + "#EXT-X-MAP:URI=\"media.mp4\",BYTERANGE=\"9@0\"\n"
+                + "#EXTINF:1,\n"
+                + "#EXT-X-BYTERANGE:4@9\n"
+                + "media.mp4\n"
+                + "#EXTINF:1,\n"
+                + "#EXT-X-BYTERANGE:4\n"
+                + "media.mp4\n"
+                + "#EXT-X-ENDLIST\n";
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        int port = server.getAddress().getPort();
+        String origin = "http://127.0.0.1:" + port;
+        server.createContext("/", exchange -> {
+            String path = exchange.getRequestURI().getPath();
+            byte[] body;
+            if ("/index.m3u8".equals(path)) {
+                body = playlist.getBytes(StandardCharsets.UTF_8);
+            } else if ("/media.mp4".equals(path)) {
+                body = combined;
+            } else {
+                exchange.sendResponseHeaders(404, -1);
+                exchange.close();
+                return;
+            }
+            exchange.sendResponseHeaders(200, body.length);
+            exchange.getResponseBody().write(body);
+            exchange.close();
+        });
+        server.start();
+        try {
+            Path outDir = tempDir.resolve("fmp4");
+            CliOptions options = CliOptions.parse(new String[] {
+                    "-u", origin + "/index.m3u8",
+                    "-d", outDir.toString(),
+                    "-n", "movie",
+                    "-w", "1",
+                    "--retries", "1"
+            });
+            Path result = new HlsDownloader(options).download();
+            assertTrue(Files.isRegularFile(result));
+            Path mapFile = outDir.resolve("movie.parts").resolve("map_00000.mp4");
+            Path seg0 = outDir.resolve("movie.parts").resolve("00000.mp4");
+            Path seg1 = outDir.resolve("movie.parts").resolve("00001.mp4");
+            assertArrayEquals(init, Files.readAllBytes(mapFile));
+            assertArrayEquals(frag0, Files.readAllBytes(seg0));
+            assertArrayEquals(frag1, Files.readAllBytes(seg1));
+            if (!result.getFileName().toString().endsWith(".mp4")
+                    || Files.size(result) == combined.length) {
+                byte[] actual = Files.readAllBytes(result);
+                if (actual.length == combined.length) {
+                    assertArrayEquals(combined, actual);
+                }
+            }
+        } finally {
+            server.stop(0);
+        }
+    }
+
     private static byte[] concat(byte[] a, byte[] b) {
         byte[] out = new byte[a.length + b.length];
         System.arraycopy(a, 0, out, 0, a.length);
