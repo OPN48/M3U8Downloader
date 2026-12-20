@@ -1,0 +1,12 @@
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+m3u8download
+test_parser
+test_crypto
+test_merge
+*.o
+*.a
+downloads/
