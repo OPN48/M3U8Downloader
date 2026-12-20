@@ -1,0 +1,100 @@
+{
+  "media_simple.m3u8": {
+    "type": "media",
+    "vod": true,
+    "media_sequence": 0,
+    "segment_count": 3,
+    "segments": ["seg0.ts", "seg1.ts", "seg2.ts"]
+  },
+  "media_paths.m3u8": {
+    "type": "media",
+    "vod": true,
+    "media_sequence": 10,
+    "segment_count": 5,
+    "segments": [
+      "clips/rel.ts",
+      "/media/root.ts",
+      "https://cdn.example.com/hls/abs-https.ts",
+      "http://cdn.example.com/hls/abs-http.ts",
+      "clips/query.ts?token=abc123&n=1"
+    ]
+  },
+  "master.m3u8": {
+    "type": "master",
+    "variant_count": 3,
+    "chosen_bandwidth": 2400000,
+    "chosen_uri": "high/index.m3u8"
+  },
+  "master_root_relative.m3u8": {
+    "type": "master",
+    "variant_count": 2,
+    "chosen_bandwidth": 1500000,
+    "chosen_uri": "/path/index.m3u8"
+  },
+  "media_aes128_no_iv.m3u8": {
+    "type": "media",
+    "vod": true,
+    "media_sequence": 5,
+    "segment_count": 3,
+    "method": "AES-128",
+    "key_uri": "https://example.com/keys/enc.key",
+    "iv_from_media_sequence": true,
+    "ivs": [
+      "0x00000000000000000000000000000005",
+      "0x00000000000000000000000000000006",
+      "0x00000000000000000000000000000007"
+    ]
+  },
+  "media_aes128_with_iv.m3u8": {
+    "type": "media",
+    "vod": true,
+    "media_sequence": 0,
+    "segment_count": 2,
+    "method": "AES-128",
+    "key_uri": "enc.key",
+    "iv": "0x0123456789ABCDEF0123456789ABCDEF"
+  },
+  "media_aes128_rotate.m3u8": {
+    "type": "media",
+    "vod": true,
+    "media_sequence": 0,
+    "segment_count": 4,
+    "segments": [
+      {"uri": "a.ts", "method": "AES-128", "key_uri": "key1.bin", "iv": "0x00000000000000000000000000000000"},
+      {"uri": "b.ts", "method": "AES-128", "key_uri": "key1.bin", "iv": "0x00000000000000000000000000000001"},
+      {"uri": "c.ts", "method": "AES-128", "key_uri": "key2.bin", "iv": "0x00000000000000000000000000000001"},
+      {"uri": "d.ts", "method": "NONE"}
+    ]
+  },
+  "media_map_fmp4.m3u8": {
+    "type": "media",
+    "vod": true,
+    "map_uri": "init.mp4",
+    "segment_count": 3,
+    "segments": ["seg0.m4s", "seg1.m4s", "seg2.mp4"]
+  },
+  "media_byterange.m3u8": {
+    "type": "media",
+    "vod": true,
+    "segment_count": 3,
+    "segments": [
+      {"uri": "file.ts", "length": 75232, "offset": 0},
+      {"uri": "file.ts", "length": 82112, "offset": 75232},
+      {"uri": "other.ts", "length": 69864, "offset": 200000}
+    ]
+  },
+  "media_sample_aes.m3u8": {
+    "type": "media",
+    "method": "SAMPLE-AES",
+    "segment_count": 2,
+    "reject": true
+  },
+  "media_live_no_endlist.m3u8": {
+    "type": "media",
+    "vod": false,
+    "endlist": false,
+    "media_sequence": 100,
+    "segment_count": 3,
+    "segments": ["live100.ts", "live101.ts", "live102.ts"]
+  }
+}

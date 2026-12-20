@@ -1,0 +1,15 @@
+#EXTM3U
+#EXT-X-VERSION:3
+#EXT-X-TARGETDURATION:6
+#EXT-X-MEDIA-SEQUENCE:10
+#EXTINF:6.000,
+clips/rel.ts
+#EXTINF:6.000,
+/media/root.ts
+#EXTINF:6.000,
+https://cdn.example.com/hls/abs-https.ts
+#EXTINF:6.000,
+http://cdn.example.com/hls/abs-http.ts
+#EXTINF:6.000,
+clips/query.ts?token=abc123&n=1
+#EXT-X-ENDLIST
