@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "m3u8-downloader"
+version = "1.0.0"
+description = "Python 3 HLS/M3U8 downloader"
+readme = "README.md"
+requires-python = ">=3.8"
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
+authors = [
+    { name = "cuba3" },
+]
+dependencies = [
+    "requests>=2.25.0",
+    "pycryptodome>=3.9.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+m3u8-download = "m3u8_downloader.cli:main"
+pyM3u8Download = "m3u8_downloader.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["m3u8_downloader*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,2 @@
+requests>=2.25.0
+pycryptodome>=3.9.0

@@ -1,0 +1,11 @@
+target/
+downloads/
+*.ts
+*.mp4
+*.m4s
+*.part
+.idea/
+*.iml
+.classpath
+.project
+.settings/
