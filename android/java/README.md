@@ -4,6 +4,8 @@ This directory is the Android Java M3U8Downloader project: a Java library that d
 
 The `app` module is a demo client. The `m3u8downloader` module is the library.
 
+Package names: the demo application uses `demo.app`; the library uses `m3u8downloader`. Android requires the application package to contain a dot, so the demo package is `demo.app` rather than the single segment `demo`.
+
 ## Capabilities
 
 - Downloads HLS VOD playlists and ordinary HTTP files.

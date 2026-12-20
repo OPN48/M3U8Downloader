@@ -4,6 +4,8 @@ This directory is the legacy Android Kotlin library: a Kotlin project that downl
 
 The `app` module is a demo client. The `m3u8downloader` module is the library.
 
+Package names: the demo application uses `demo.app`; the library uses `m3u8downloader`. Android requires the application package to contain a dot, so the demo package is `demo.app` rather than the single segment `demo`.
+
 This project uses Android Gradle Plugin 3.5.1 and Gradle 5.4.1, so command-line builds need JDK 8.
 
 ## Capabilities

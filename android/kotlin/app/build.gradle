@@ -7,7 +7,7 @@ android {
     compileSdkVersion 28
     buildToolsVersion "28.0.3"
     defaultConfig {
-        applicationId "top.xuqingquan.m3u8downloader.demo"
+        applicationId "demo.app"
         minSdkVersion 19
         targetSdkVersion 26
         versionCode 1
@@ -36,4 +36,6 @@ dependencies {
     implementation "org.permissionsdispatcher:permissionsdispatcher:4.6.0"
     kapt "org.permissionsdispatcher:permissionsdispatcher-processor:4.6.0"
     implementation 'com.google.code.gson:gson:2.8.6'
+    implementation 'com.liulishuo.okdownload:okdownload:1.0.5'
+    implementation 'com.liulishuo.okdownload:sqlite:1.0.5'
 }

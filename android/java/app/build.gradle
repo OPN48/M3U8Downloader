@@ -3,10 +3,10 @@ apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-kapt'
 
 android {
-    namespace 'top.xuqingquan.m3u8downloader.demo'
+    namespace 'demo.app'
     compileSdk 35
     defaultConfig {
-        applicationId "top.xuqingquan.m3u8downloader.demo"
+        applicationId "demo.app"
         minSdkVersion 19
         targetSdkVersion 35
         versionCode 1

@@ -2,7 +2,7 @@ apply plugin: 'com.android.library'
 apply plugin: 'kotlin-android'
 
 android {
-    namespace 'top.xuqingquan.m3u8downloader'
+    namespace 'm3u8downloader'
     compileSdk 35
     defaultConfig {
         minSdkVersion 19
